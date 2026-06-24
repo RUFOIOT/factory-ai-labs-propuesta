@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Factory AI Labs — Propuesta de Asociación Estratégica 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111318;
+    --card: #161b24;
+    --border: rgba(255,255,255,.08);
+    --orange: #FF6B00;
+    --orange2: #FF9A3C;
+    --gold: #F5C842;
+    --white: #F0EDE8;
+    --muted: rgba(240,237,232,.5);
+    --green: #00C896;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;overflow-x:hidden;}
+
+  /* ─── HERO ─── */
+  .hero{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0a0a0a 0%,#1a0a00 50%,#0a0a0a 100%);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:80px 24px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,107,0,.15) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-badge{
+    display:inline-block;background:rgba(255,107,0,.15);
+    border:1px solid rgba(255,107,0,.4);color:var(--orange2);
+    font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    padding:8px 20px;border-radius:100px;margin-bottom:32px;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;font-size:clamp(42px,8vw,96px);
+    line-height:1.05;margin-bottom:24px;
+  }
+  .hero h1 .grd{
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .hero-sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 48px;line-height:1.7;}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:56px;}
+  .pill{background:rgba(255,255,255,.06);border:1px solid var(--border);
+    padding:8px 18px;border-radius:100px;font-size:13px;color:var(--muted);}
+  .btn-primary{
+    display:inline-block;background:linear-gradient(135deg,var(--orange),var(--orange2));
+    color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;
+    padding:16px 40px;border-radius:100px;text-decoration:none;
+    box-shadow:0 8px 32px rgba(255,107,0,.35);transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,107,0,.5);}
+
+  /* ─── SECTION ─── */
+  section{padding:100px 24px;}
+  .container{max-width:1100px;margin:0 auto;}
+  .sec-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--orange);margin-bottom:16px;}
+  .sec-title{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);
+    line-height:1.15;margin-bottom:24px;}
+  .sec-sub{font-size:16px;color:var(--muted);line-height:1.8;max-width:680px;}
+
+  /* ─── PARALLAX BANNER ─── */
+  .banner{
+    padding:80px 24px;text-align:center;
+    background-attachment:fixed;
+    position:relative;overflow:hidden;
+  }
+  .banner-orange{background:linear-gradient(135deg,#1a0500,#2a0f00,#1a0500);}
+  .banner-dark{background:linear-gradient(135deg,#0d1117,#161b24,#0d1117);}
+  .banner h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);
+    margin-bottom:16px;}
+  .banner p{font-size:16px;color:var(--muted);max-width:600px;margin:0 auto;}
+
+  /* ─── PROBLEMA ─── */
+  .problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px;}
+  .problem-card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:28px;transition:transform .2s,border-color .2s;
+  }
+  .problem-card:hover{transform:translateY(-4px);border-color:rgba(255,107,0,.3);}
+  .problem-icon{font-size:36px;margin-bottom:16px;}
+  .problem-card h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+  .problem-card p{font-size:14px;color:var(--muted);line-height:1.6;}
+
+  /* ─── OPORTUNIDAD ─── */
+  .opp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:56px;}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:32px 24px;text-align:center;}
+  .stat-num{font-family:'Playfair Display',serif;font-size:48px;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:8px;}
+  .stat-label{font-size:13px;color:var(--muted);}
+
+  /* ─── SISTEMA AGÉNTICO ─── */
+  .agent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:48px;}
+  .agent-card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:28px;position:relative;overflow:hidden;
+  }
+  .agent-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--orange),var(--gold));
+  }
+  .agent-num{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--orange);margin-bottom:12px;}
+  .agent-card h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+  .agent-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+  .agent-tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;
+    color:var(--green);background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);
+    padding:3px 10px;border-radius:100px;}
+
+  /* ─── ESCENARIOS ─── */
+  .scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:56px;}
+  .scenario-card{
+    background:var(--card);border:2px solid var(--border);border-radius:20px;
+    padding:40px 32px;position:relative;transition:transform .2s,border-color .2s;
+  }
+  .scenario-card:hover{transform:translateY(-6px);}
+  .scenario-card.featured{
+    border-color:var(--orange);
+    background:linear-gradient(135deg,rgba(255,107,0,.08),var(--card));
+  }
+  .scenario-badge{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,var(--orange),var(--orange2));
+    color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;
+    padding:6px 20px;border-radius:100px;white-space:nowrap;
+  }
+  .scenario-num{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--orange);
+    text-transform:uppercase;margin-bottom:8px;}
+  .scenario-card h3{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:4px;}
+  .scenario-subtitle{font-size:13px;color:var(--muted);margin-bottom:24px;}
+  .scenario-price{
+    font-family:'Playfair Display',serif;font-size:38px;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:4px;
+  }
+  .scenario-price-note{font-size:12px;color:var(--muted);margin-bottom:28px;}
+  .scenario-list{list-style:none;margin-bottom:28px;}
+  .scenario-list li{font-size:14px;color:var(--muted);padding:8px 0;
+    border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px;line-height:1.5;}
+  .scenario-list li::before{content:'✓';color:var(--orange);font-weight:700;flex-shrink:0;}
+  .scenario-roi{background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.2);
+    border-radius:10px;padding:14px 18px;font-size:13px;color:var(--green);font-weight:600;}
+
+  /* ─── LABORATORIO FÍSICO ─── */
+  .labs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:56px;}
+  .lab-card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:32px;text-align:center;position:relative;overflow:hidden;
+  }
+  .lab-card.active{border-color:rgba(255,107,0,.4);}
+  .lab-card.active::before{
+    content:'FASE 1';position:absolute;top:16px;right:16px;
+    background:var(--orange);color:#fff;font-size:10px;font-weight:700;
+    letter-spacing:1px;padding:3px 10px;border-radius:100px;
+  }
+  .lab-card.phase2::before{content:'FASE 2';}
+  .lab-card.phase3::before{content:'FASE 3';}
+  .lab-city{font-size:32px;margin-bottom:12px;}
+  .lab-card h3{font-size:20px;font-weight:700;margin-bottom:8px;}
+  .lab-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+  .lab-tag{display:inline-block;font-size:11px;font-weight:700;
+    background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.3);
+    color:var(--orange2);padding:4px 14px;border-radius:100px;}
+
+  /* ─── PROYECCIÓN ─── */
+  .projection-table{width:100%;border-collapse:collapse;margin-top:40px;}
+  .projection-table th{
+    background:rgba(255,107,0,.15);color:var(--orange2);font-size:12px;
+    font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    padding:14px 20px;text-align:left;border-bottom:1px solid rgba(255,107,0,.3);
+  }
+  .projection-table td{
+    padding:16px 20px;font-size:14px;border-bottom:1px solid var(--border);
+    vertical-align:top;
+  }
+  .projection-table tr:hover td{background:rgba(255,255,255,.02);}
+  .projection-table .esc{font-weight:700;color:var(--white);}
+  .projection-table .num{font-family:'Playfair Display',serif;font-size:22px;
+    background:linear-gradient(135deg,var(--orange),var(--gold));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .projection-table .green{color:var(--green);font-weight:700;}
+
+  /* ─── MOU ─── */
+  .mou-box{
+    background:linear-gradient(135deg,rgba(255,107,0,.08),rgba(245,200,66,.05));
+    border:1px solid rgba(255,107,0,.3);border-radius:20px;
+    padding:48px;margin-top:56px;
+  }
+  .mou-title{font-family:'Playfair Display',serif;font-size:32px;margin-bottom:8px;}
+  .mou-sub{font-size:14px;color:var(--muted);margin-bottom:32px;}
+  .mou-parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px;}
+  .party{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:24px;}
+  .party-role{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--orange);
+    text-transform:uppercase;margin-bottom:8px;}
+  .party h3{font-size:18px;font-weight:700;margin-bottom:6px;}
+  .party p{font-size:13px;color:var(--muted);}
+  .mou-terms{list-style:none;margin-bottom:32px;}
+  .mou-terms li{padding:12px 0;border-bottom:1px solid var(--border);
+    font-size:14px;color:var(--muted);display:flex;gap:12px;}
+  .mou-terms li strong{color:var(--white);min-width:180px;flex-shrink:0;}
+  .sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .sign-box{border-top:1px solid rgba(255,107,0,.4);padding-top:16px;}
+  .sign-name{font-weight:700;font-size:16px;margin-bottom:4px;}
+  .sign-role{font-size:12px;color:var(--muted);}
+
+  /* ─── CTA FINAL ─── */
+  .cta-section{
+    padding:120px 24px;text-align:center;
+    background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(255,107,0,.12) 0%,transparent 70%);
+  }
+  .cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,56px);
+    margin-bottom:20px;}
+  .cta-section p{font-size:17px;color:var(--muted);max-width:560px;margin:0 auto 40px;}
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#25D366,#128C7E);
+    color:#fff;font-weight:700;font-size:16px;padding:18px 44px;
+    border-radius:100px;text-decoration:none;
+    box-shadow:0 8px 32px rgba(37,211,102,.3);
+    animation:pulse-wa 2s infinite;
+  }
+  @keyframes pulse-wa{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.3);}
+    50%{box-shadow:0 8px 48px rgba(37,211,102,.6);}}
+
+  /* ─── NAVBAR ─── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,10,10,.8);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    padding:16px 32px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{font-weight:900;font-size:16px;letter-spacing:1px;}
+  .nav-logo span{color:var(--orange);}
+  .nav-date{font-size:12px;color:var(--muted);}
+
+  /* ─── FOOTER ─── */
+  footer{padding:40px 24px;text-align:center;border-top:1px solid var(--border);}
+  footer p{font-size:13px;color:var(--muted);}
+
+  /* ─── SCROLL ANIM ─── */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  @media(max-width:640px){
+    .mou-parties,.sign-grid{grid-template-columns:1fr;}
+    .party-role{margin-top:16px;}
+    nav{padding:12px 16px;}
+    section{padding:64px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">FACTORY <span>AI</span> LABS</div>
+  <div class="nav-date">Propuesta Estratégica · Junio 2026</div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">Propuesta de Asociación Estratégica</div>
+    <h1>Factory<br><span class="grd">AI Labs</span></h1>
+    <p class="hero-sub">El primer laboratorio de inteligencia artificial para el sector de motocicletas y vehículos del Ecuador — construido sobre la marca que ya domina el mercado.</p>
+    <div class="hero-pills">
+      <span class="pill">🤖 Sistema Agéntico Nacional</span>
+      <span class="pill">🏍️ Sector Motos + Vehículos</span>
+      <span class="pill">🏢 Labs Físicos Quito · Cuenca · GYE</span>
+      <span class="pill">🌎 Estrategia Internacional</span>
+    </div>
+    <a href="#escenarios" class="btn-primary">Ver los 3 Escenarios →</a>
+  </div>
+</section>
+
+<!-- ═══ PROBLEMA ═══ -->
+<section style="background:var(--dark);">
+  <div class="container reveal">
+    <div class="sec-label">El problema</div>
+    <h2 class="sec-title">El sector motos en Ecuador<br>opera en el siglo XX</h2>
+    <p class="sec-sub">Cientos de distribuidores con prospectos sin calificar, procesos manuales y cero inteligencia artificial. La oportunidad está sin tocar.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">📋</div>
+        <h3>Leads sin sistema</h3>
+        <p>Los distribuidores a nivel nacional pierden prospectos por falta de seguimiento automatizado. Sin CRM inteligente, sin scoring, sin nurturing.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📞</div>
+        <h3>Customer service reactivo</h3>
+        <p>Atención al cliente solo en horario de oficina. Sin respuesta inmediata, los prospectos van a la competencia en minutos.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📊</div>
+        <h3>Datos sin procesar</h3>
+        <p>Ventas, inventario, cotizaciones — todo en Excel o en papel. Ningún distribuidor tiene visibilidad en tiempo real de su negocio.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🌎</div>
+        <h3>Sin escala internacional</h3>
+        <p>La marca tiene el potencial pero no el sistema. Para crecer a Perú, Colombia y más allá, necesita infraestructura de IA desde el núcleo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BANNER 1 ═══ -->
+<div class="banner banner-orange reveal">
+  <div class="container">
+    <h2>"Factory AI Labs no es un proveedor.<br>Es el brazo tecnológico de Factory Bike."</h2>
+    <p>Una marca que ya tiene red nacional + IA que genera y captura negocios = la combinación que nadie más tiene en el sector.</p>
+  </div>
+</div>
+
+<!-- ═══ OPORTUNIDAD ═══ -->
+<section>
+  <div class="container reveal">
+    <div class="sec-label">La oportunidad</div>
+    <h2 class="sec-title">Un mercado de $800M+<br>listo para la IA</h2>
+    <p class="sec-sub">Ecuador tiene más de 120,000 motocicletas vendidas anualmente. La red de distribuidores de Factory Bike es el canal perfecto para desplegar tecnología agéntica a escala.</p>
+    <div class="opp-stats">
+      <div class="stat-card">
+        <div class="stat-num">120K+</div>
+        <div class="stat-label">Motos vendidas por año en Ecuador</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$800M</div>
+        <div class="stat-label">Mercado de motos + servicios Ecuador</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0%</div>
+        <div class="stat-label">Distribuidores con IA agéntica actualmente</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3 años</div>
+        <div class="stat-label">Ventana de oportunidad antes de que llegue la competencia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SISTEMA AGÉNTICO ═══ -->
+<section style="background:var(--dark);">
+  <div class="container reveal">
+    <div class="sec-label">El producto central</div>
+    <h2 class="sec-title">Sistema Agéntico para<br>Distribuidores Nacionales</h2>
+    <p class="sec-sub">Una red de agentes de IA que opera 24/7 para cada distribuidor en la red de Factory Bike — generando, calificando y convirtiendo prospectos de manera autónoma.</p>
+    <div class="agent-grid">
+      <div class="agent-card">
+        <div class="agent-num">AGENTE 01</div>
+        <h3>Lead Hunter</h3>
+        <p>Captura prospectos de redes sociales, formularios web, WhatsApp y ferias. Clasifica por intención de compra, modelo y presupuesto en tiempo real.</p>
+        <span class="agent-tag">24/7 automático</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-num">AGENTE 02</div>
+        <h3>Sales Advisor</h3>
+        <p>Asistente de ventas por WhatsApp que cotiza, compara modelos, responde preguntas técnicas y agenda test drives sin intervención humana.</p>
+        <span class="agent-tag">WhatsApp + Web</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-num">AGENTE 03</div>
+        <h3>Deal Closer</h3>
+        <p>Seguimiento inteligente de prospectos calientes. Envía propuestas personalizadas, recordatorios y ofertas en el momento exacto de decisión.</p>
+        <span class="agent-tag">Conversión +40%</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-num">AGENTE 04</div>
+        <h3>Distributor Brain</h3>
+        <p>Dashboard en tiempo real para cada distribuidor: stock, ventas, prospectos activos, conversiones y KPIs del negocio desde cualquier dispositivo.</p>
+        <span class="agent-tag">BI en tiempo real</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-num">AGENTE 05</div>
+        <h3>Market Intel</h3>
+        <p>Monitoreo continuo de precios, lanzamientos y movimientos de la competencia. Alertas proactivas para el equipo comercial de Factory Bike.</p>
+        <span class="agent-tag">Inteligencia competitiva</span>
+      </div>
+      <div class="agent-card">
+        <div class="agent-num">AGENTE 06</div>
+        <h3>After Sales Bot</h3>
+        <p>Gestión postventa automatizada: recordatorios de mantenimiento, garantías, repuestos y recomendaciones personalizadas por modelo y kilometraje.</p>
+        <span class="agent-tag">Retención + LTV</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BANNER 2 ═══ -->
+<div class="banner banner-dark reveal">
+  <div class="container">
+    <h2>Un distribuidor con Factory AI Labs<br>vende el <span style="color:var(--orange)">doble</span> con el mismo equipo.</h2>
+    <p>Los agentes trabajan mientras el equipo humano duerme. Sin horas extra, sin costo marginal por lead adicional.</p>
+  </div>
+</div>
+
+<!-- ═══ LABORATORIO FÍSICO ═══ -->
+<section>
+  <div class="container reveal">
+    <div class="sec-label">Presencia física</div>
+    <h2 class="sec-title">Factory AI Labs —<br>Red de Laboratorios</h2>
+    <p class="sec-sub">Espacios físicos que combinan showroom de tecnología, escuela de IA para el sector automotriz y hub de desarrollo para distribuidores.</p>
+    <div class="labs-grid">
+      <div class="lab-card active">
+        <div class="lab-city">🏔️</div>
+        <h3>Quito</h3>
+        <p>Sede central. Lab principal con showroom, escuela y equipo técnico. Co-ubicado con Factory Bike flagship store. Punto de innovación para toda la red.</p>
+        <span class="lab-tag">Apertura: Q1 2027</span>
+      </div>
+      <div class="lab-card phase2">
+        <div class="lab-city">🏛️</div>
+        <h3>Cuenca</h3>
+        <p>Lab regional sur. Mercado de alto poder adquisitivo y bajo nivel de digitalización. Ideal para pilotar el modelo de franquicia antes del roll-out nacional.</p>
+        <span class="lab-tag">Apertura: Q3 2027</span>
+      </div>
+      <div class="lab-card phase3">
+        <div class="lab-city">🌊</div>
+        <h3>Guayaquil</h3>
+        <p>Lab costa. Mayor volumen de mercado del Ecuador. Puerto de entrada para expansión a Perú y Colombia. Hub de operaciones internacionales.</p>
+        <span class="lab-tag">Apertura: Q1 2028</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3 ESCENARIOS ═══ -->
+<section id="escenarios" style="background:var(--dark);">
+  <div class="container reveal">
+    <div class="sec-label">Modelo de asociación</div>
+    <h2 class="sec-title">3 Escenarios de Negocio</h2>
+    <p class="sec-sub">Tres formas de estructurar la alianza, ordenadas por nivel de inversión y participación. Felipe Salgado presenta; Rigo elige.</p>
+    <div class="scenarios">
+
+      <!-- ESCENARIO 1 -->
+      <div class="scenario-card">
+        <div class="scenario-num">Escenario 01</div>
+        <h3>Licencia<br>Agéntica</h3>
+        <div class="scenario-subtitle">Factory Bike como cliente premium exclusivo</div>
+        <div class="scenario-price">$5K + $1.5K/mes</div>
+        <div class="scenario-price-note">Setup inicial + suscripción mensual por red distribuidores</div>
+        <ul class="scenario-list">
+          <li>Sistema agéntico completo (6 agentes) para todos los distribuidores</li>
+          <li>Dashboard BI en tiempo real por distribuidor</li>
+          <li>Soporte técnico dedicado + SLA 4h</li>
+          <li>Entrenamiento equipo Factory Bike</li>
+          <li>Updates y mejoras continuas incluidas</li>
+          <li>Branding co-branded "Powered by Factory AI Labs"</li>
+        </ul>
+        <div class="scenario-roi">📈 ROI estimado: 300-400% año 1 · Riesgo: Bajo</div>
+      </div>
+
+      <!-- ESCENARIO 2 - FEATURED -->
+      <div class="scenario-card featured">
+        <div class="scenario-badge">⭐ RECOMENDADO</div>
+        <div class="scenario-num">Escenario 02</div>
+        <h3>Joint<br>Venture</h3>
+        <div class="scenario-subtitle">Factory AI Labs como empresa compartida</div>
+        <div class="scenario-price">Co-inversión</div>
+        <div class="scenario-price-note">Equity 50/50 o 60/40 según aporte · Utilidades compartidas</div>
+        <ul class="scenario-list">
+          <li>Constitución legal de Factory AI Labs S.A.S.</li>
+          <li>Felipe lidera tech/IA · Rigo lidera comercial/marca</li>
+          <li>Sistema agéntico como producto SaaS para todo el sector</li>
+          <li>Lab físico en Quito como base de operaciones</li>
+          <li>Revenue del sistema a todos los distribuidores nacionales</li>
+          <li>Escalabilidad: Perú, Colombia y LATAM en 24 meses</li>
+          <li>Escuela Factory AI (certificaciones para el sector)</li>
+        </ul>
+        <div class="scenario-roi">📈 Potencial: $500K-$2M año 3 · Control: Compartido</div>
+      </div>
+
+      <!-- ESCENARIO 3 -->
+      <div class="scenario-card">
+        <div class="scenario-num">Escenario 03</div>
+        <h3>Franquicia<br>IA Nacional</h3>
+        <div class="scenario-subtitle">Factory AI Labs como marca independiente franquiciable</div>
+        <div class="scenario-price">Franquicia modelo</div>
+        <div class="scenario-price-note">Factory Bike = franquiciador · Labs en 3 ciudades + red nacional</div>
+        <ul class="scenario-list">
+          <li>Factory AI Labs como franquicia replicable</li>
+          <li>Lab Quito (sede) + Cuenca + Guayaquil en 18 meses</li>
+          <li>Sistema agéntico como producto estrella de la franquicia</li>
+          <li>Escuela de IA para el sector automotriz (certificaciones)</li>
+          <li>Modelo de ingresos: setup + fee mensual + % ventas por distribuidor</li>
+          <li>Expansión internacional: Ecuador → Perú → Colombia → LATAM</li>
+          <li>Factory Bike posicionada como líder tecnológico del sector en LATAM</li>
+        </ul>
+        <div class="scenario-roi">📈 Potencial: $5M+ año 5 · Riesgo: Mayor inversión</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROYECCIÓN FINANCIERA ═══ -->
+<section>
+  <div class="container reveal">
+    <div class="sec-label">Proyección financiera</div>
+    <h2 class="sec-title">Números por escenario</h2>
+    <p class="sec-sub">Estimaciones conservadoras basadas en el tamaño actual de la red de distribuidores de Factory Bike y el mercado nacional de motos.</p>
+    <div style="overflow-x:auto;margin-top:16px;">
+      <table class="projection-table">
+        <thead>
+          <tr>
+            <th>Escenario</th>
+            <th>Inversión Inicial</th>
+            <th>Ingresos Año 1</th>
+            <th>Ingresos Año 3</th>
+            <th>ROI Año 1</th>
+            <th>Modelo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="esc">E1 · Licencia</td>
+            <td>$5,000</td>
+            <td class="num">$23K</td>
+            <td class="num">$30K</td>
+            <td class="green">360%</td>
+            <td>Servicio</td>
+          </tr>
+          <tr>
+            <td class="esc">E2 · Joint Venture ⭐</td>
+            <td>$30,000–$60,000</td>
+            <td class="num">$120K</td>
+            <td class="num">$600K</td>
+            <td class="green">400%</td>
+            <td>Equity + SaaS</td>
+          </tr>
+          <tr>
+            <td class="esc">E3 · Franquicia</td>
+            <td>$100,000+</td>
+            <td class="num">$250K</td>
+            <td class="num">$2M+</td>
+            <td class="green">150% → ∞</td>
+            <td>Franquicia + SaaS</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BANNER 3 ═══ -->
+<div class="banner banner-orange reveal">
+  <div class="container">
+    <h2>El momento es ahora.</h2>
+    <p>Cada mes que pasa sin un sistema agéntico, la competencia de motos captura los prospectos que deberían ser de Factory Bike.</p>
+  </div>
+</div>
+
+<!-- ═══ MOU ═══ -->
+<section style="background:var(--dark);">
+  <div class="container reveal">
+    <div class="sec-label">Memorándum de entendimiento</div>
+    <h2 class="sec-title">MOU — Factory AI Labs</h2>
+    <p class="sec-sub">Documento base para formalizar la intención de asociación estratégica entre las partes, previo a la estructuración legal definitiva.</p>
+
+    <div class="mou-box">
+      <div class="mou-title">Memorándum de Entendimiento</div>
+      <div class="mou-sub">Factory AI Labs · Versión 1.0 · Junio 2026 · Confidencial</div>
+
+      <div class="mou-parties">
+        <div class="party">
+          <div class="party-role">Parte A — Tech & IA</div>
+          <h3>Felipe Salgado</h3>
+          <p>Engineer · AI Strategist · Head of AI<br>
+          Vibramente / OpenClaw Labs<br>
+          WhatsApp: +593 999 793 094</p>
+        </div>
+        <div class="party">
+          <div class="party-role">Parte B — Comercial & Marca</div>
+          <h3>Rigo Vintimilla</h3>
+          <p>Factory Bike<br>
+          Red nacional de distribuidores<br>
+          Sector motos y vehículos Ecuador</p>
+        </div>
+      </div>
+
+      <ul class="mou-terms">
+        <li><strong>Objeto:</strong> Explorar y estructurar una asociación estratégica bajo la marca Factory AI Labs para el desarrollo, implementación y comercialización de sistemas de inteligencia artificial agéntica para el sector de motocicletas y vehículos del Ecuador.</li>
+        <li><strong>Exclusividad:</strong> Durante el período de negociación (90 días), las partes no negociarán acuerdos similares con terceros competidores directos en el sector de motos nacional.</li>
+        <li><strong>Escenario preferido:</strong> Las partes evaluarán conjuntamente los 3 escenarios presentados y seleccionarán el modelo de asociación dentro de los 30 días siguientes a la firma de este MOU.</li>
+        <li><strong>Inversión mínima:</strong> Cada parte aportará según el escenario seleccionado. Los aportes pueden ser en capital, activos, red comercial, tecnología o know-how, según se acuerde.</li>
+        <li><strong>Propiedad intelectual:</strong> El sistema agéntico desarrollado bajo Factory AI Labs será propiedad de la entidad conjunta o compartida según el escenario acordado.</li>
+        <li><strong>Laboratorio físico:</strong> Las partes explorarán la apertura de un espacio físico en Quito como primera sede de Factory AI Labs antes del Q2 2027.</li>
+        <li><strong>Confidencialidad:</strong> Este MOU y todas las conversaciones relacionadas son estrictamente confidenciales por un período de 2 años.</li>
+        <li><strong>Siguiente paso:</strong> Reunión técnico-comercial para definir escenario, estructura legal y cronograma de implementación. Fecha propuesta: dentro de los 15 días siguientes.</li>
+      </ul>
+
+      <div class="sign-grid">
+        <div class="sign-box">
+          <div class="sign-name">Felipe Salgado</div>
+          <div class="sign-role">Parte A · Tech & IA</div>
+          <br>
+          <div style="color:var(--muted);font-size:13px;">Firma: ___________________</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:8px;">Fecha: ___________________</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-name">Rigo Vintimilla</div>
+          <div class="sign-role">Parte B · Comercial & Marca</div>
+          <br>
+          <div style="color:var(--muted);font-size:13px;">Firma: ___________________</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:8px;">Fecha: ___________________</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="sec-label">Siguiente paso</div>
+    <h2>¿Arrancamos<br><span style="background:linear-gradient(135deg,var(--orange),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Factory AI Labs?</span></h2>
+    <p>15 minutos de llamada para definir el escenario, firmar el MOU y arrancar el piloto con el primer distribuidor.</p>
+    <a href="https://wa.me/593999793094?text=Hola%20Felipe,%20quiero%20hablar%20sobre%20Factory%20AI%20Labs%20y%20el%20MOU." class="btn-wa">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Hablar con Felipe
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Factory AI Labs · Propuesta Confidencial · Junio 2026<br>
+  <span style="color:var(--orange)">Desarrollado por Felipe Salgado (Vibramente)</span> · Tecnología: OpenClaw AI</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
